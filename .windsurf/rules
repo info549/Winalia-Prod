@@ -1,0 +1,47 @@
+# WINALIA-PROD ARCHITECTURE & RULES
+
+## 1. Monorepo Structure (STRICT)
+- **Root:** Workspace management only. No app logic here.
+- **apps/web:** Next.js 15/16 + React 19. Customer facing.
+  - UI: Tailwind + DaisyUI + Framer Motion.
+  - Auth: Supabase (Client & Server Actions).
+- **apps/admin:** Next.js 16. Internal operators.
+  - UI: TailAdmin template.
+  - Auth: Pending (Mocked currently).
+- **supabase:** Migrations & Edge Functions. System of Record.
+
+## 2. Coding Standards
+- **Next.js 15/16:** Use App Router (`src/app`). Prefer Server Components by default. Use `use client` only for interactivity.
+- **Data Fetching:**
+  - `apps/web`: TanStack Query for client-side, Server Actions for mutations.
+  - `apps/admin`: Currently mocked, target Supabase APIs eventually.
+- **Validation:** Zod schemas shared where possible.
+
+## 3. ANTI-PATTERNS (DO NOT DO)
+- Do not import `apps/web` components into `apps/admin`.
+- Do not mix DaisyUI classes into TailAdmin pages.
+- Do not generate legacy `pages/` router code.
+- Do not attempt to edit `node_modules` or root `package.json` unless explicitly told.
+
+## 4. Interaction Protocol
+- **Plan First:** Before writing code, propose a plan in bullet points.
+- **Scope First:** Always confirm which app (`web` or `admin`) we are working in.
+
+# CURRENT FOCUS: APPS/ADMIN (Winalia Ops Console)
+
+## 1. Distinct Identity (CRITICAL)
+- **UI Framework:** Tailwind CSS v4 + **TailAdmin** (NOT DaisyUI).
+- **Icons:** Lucide React only.
+- **Font:** Nunito (via `next/font`).
+- **Rendering:** Next.js 16 App Router (Client Components for UI, Server Components for Layouts).
+
+## 2. The "Dual-App" Consistency Rule
+- **Data Parity:** Admin features must mirror Web features (e.g., Web "Deposit" = Admin "Approve Deposit").
+- **Type Sharing:** Use the same Zod schemas/TypeScript interfaces as `apps/web` for data entities (User, Match, Transaction) to ensure backend compatibility.
+- **Strict Separation:** NEVER import UI components from `apps/web`.
+
+## 3. The "Mock-to-Real" Bridge Pattern
+- Do not hardcode mock data in components.
+- Use a **Service Pattern**: Components call `hooks/use[Feature]`, which calls `services/[Feature]Service`.
+- **Current State:** Service returns `src/data/mockData.ts`.
+- **Future State:** Service will be updated to call `supabase-js`.

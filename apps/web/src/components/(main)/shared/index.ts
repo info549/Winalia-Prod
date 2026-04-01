@@ -1,0 +1,12 @@
+export { default as MarketingPageWrapper } from './MarketingPageWrapper';
+export { default as MarketingHero } from './MarketingHero';
+export { default as StatsSection } from './StatsSection';
+export { default as StepsSection } from './StepsSection';
+export { default as TestimonialsSection } from './TestimonialsSection';
+export { default as FeatureCardsSection } from './FeatureCardsSection';
+export { default as InfoCardsSection } from './InfoCardsSection';
+export { default as RevenueCalculator } from './RevenueCalculator';
+export { default as QuickLinksSection } from './QuickLinksSection';
+export { default as SocialProofSection } from './SocialProofSection';
+export { default as ContactOptionsSection } from './ContactOptionsSection';
+export { default as ResourcesSection } from './ResourcesSection';

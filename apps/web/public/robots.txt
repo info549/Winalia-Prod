@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://winalia.com
+
+# Sitemaps
+Sitemap: https://winalia.com/sitemap.xml

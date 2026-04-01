@@ -1,0 +1,100 @@
+/**
+ * Semantic Theme Tokens
+ * Define once, apply globally with light/dark mode support
+ */
+
+:root {
+  /* Surface Colors */
+  --raw-surface: 255 255 255; /* white */
+  --raw-surface-alt: 249 250 251; /* gray-50 */
+  --raw-surface-hover: 243 244 246; /* gray-100 */
+  --raw-surface-elevated: 255 255 255; /* white */
+  
+  /* Border Colors */
+  --raw-border: 229 231 235; /* gray-200 */
+  --raw-border-light: 243 244 246; /* gray-100 */
+  --raw-border-strong: 209 213 219; /* gray-300 */
+  
+  /* Text Colors */
+  --raw-text: 17 24 39; /* gray-900 */
+  --raw-text-secondary: 107 114 128; /* gray-500 */
+  --raw-text-muted: 156 163 175; /* gray-400 */
+  --raw-text-inverse: 255 255 255; /* white */
+  
+  /* Interactive States */
+  --raw-hover: 249 250 251; /* gray-50 */
+  --raw-active: 243 244 246; /* gray-100 */
+  --raw-focus: 116 20 255; /* brand-500 */
+  
+  /* Brand Colors */
+  --raw-brand: 116 20 255; /* #7414FF */
+  --raw-brand-hover: 201 31 181; /* #C91FB5 */
+  --raw-brand-light: 243 232 255; /* brand-100 */
+  
+  /* Semantic Colors */
+  --raw-success: 34 197 94; /* green-500 */
+  --raw-success-light: 220 252 231; /* green-100 */
+  --raw-warning: 245 158 11; /* orange-500 */
+  --raw-warning-light: 254 243 199; /* orange-100 */
+  --raw-error: 239 68 68; /* red-500 */
+  --raw-error-light: 254 226 226; /* red-100 */
+  --raw-info: 59 130 246; /* blue-500 */
+  --raw-info-light: 219 234 254; /* blue-100 */
+  
+  /* Overlay/Backdrop */
+  --raw-overlay: 0 0 0;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+.dark {
+  /* Surface Colors */
+  --raw-surface: 13 17 23; /* #0d1117 */
+  --raw-surface-alt: 22 27 34; /* gray-900 */
+  --raw-surface-hover: 31 41 55; /* gray-800 */
+  --raw-surface-elevated: 17 24 39; /* gray-900 */
+  
+  /* Border Colors */
+  --raw-border: 55 65 81; /* gray-700 */
+  --raw-border-light: 31 41 55; /* gray-800 */
+  --raw-border-strong: 75 85 99; /* gray-600 */
+  
+  /* Text Colors */
+  --raw-text: 255 255 255; /* white */
+  --raw-text-secondary: 156 163 175; /* gray-400 */
+  --raw-text-muted: 107 114 128; /* gray-500 */
+  --raw-text-inverse: 17 24 39; /* gray-900 */
+  
+  /* Interactive States */
+  --raw-hover: 31 41 55; /* gray-800 */
+  --raw-active: 55 65 81; /* gray-700 */
+  --raw-focus: 116 20 255; /* brand-500 */
+  
+  /* Brand Colors */
+  --raw-brand: 116 20 255; /* #7414FF */
+  --raw-brand-hover: 201 31 181; /* #C91FB5 */
+  --raw-brand-light: 88 28 135; /* brand-900/40 */
+  
+  /* Semantic Colors */
+  --raw-success: 34 197 94; /* green-500 */
+  --raw-success-light: 20 83 45; /* green-900/40 */
+  --raw-warning: 245 158 11; /* orange-500 */
+  --raw-warning-light: 120 53 15; /* orange-900/40 */
+  --raw-error: 239 68 68; /* red-500 */
+  --raw-error-light: 127 29 29; /* red-900/40 */
+  --raw-info: 59 130 246; /* blue-500 */
+  --raw-info-light: 30 58 138; /* blue-900/40 */
+  
+  /* Overlay/Backdrop */
+  --raw-overlay: 0 0 0;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.3);
+}

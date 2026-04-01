@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  
+  <defs>
+    <linearGradient id="master-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050109" />
+<stop offset="35%" stop-color="#111026" />
+<stop offset="70%" stop-color="#2c1d52" />
+<stop offset="100%" stop-color="#6126a2" />
+    </linearGradient>
+    <linearGradient id="master-inner-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050109CC" />
+<stop offset="35%" stop-color="#111026CC" />
+<stop offset="70%" stop-color="#2c1d52CC" />
+<stop offset="100%" stop-color="#6126a2CC" />
+    </linearGradient>
+    <radialGradient id="master-gem" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#190028" />
+<stop offset="55%" stop-color="#7d2bba" />
+<stop offset="100%" stop-color="#f19dff" />
+    </radialGradient>
+    <radialGradient id="master-gem-core" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" />
+<stop offset="100%" stop-color="#c067ff" />
+    </radialGradient>
+    <radialGradient id="master-bg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#d78cff" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="transparent" />
+    </radialGradient>
+    <radialGradient id="master-ground-glow" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#d78cff" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="transparent" />
+    </radialGradient>
+    <radialGradient id="master-ground-shadow" cx="50%" cy="50%" r="80%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="transparent" />
+    </radialGradient>
+    <linearGradient id="master-gem-edge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="transparent" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="master-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="45%" stop-color="transparent" />
+      <stop offset="55%" stop-color="transparent" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.35" />
+    </linearGradient>
+    <linearGradient id="master-highlight" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="transparent" />
+    </linearGradient>
+    <linearGradient id="master-base-shadow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="transparent" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55" />
+    </linearGradient>
+    <radialGradient id="master-gem-shadow" cx="50%" cy="60%" r="60%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="transparent" />
+    </radialGradient>
+    <radialGradient id="master-gem-spec" cx="40%" cy="30%" r="35%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <filter id="master-shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="25" stdDeviation="25" flood-color="#020104" flood-opacity="0.8" />
+    </filter>
+    <filter id="master-gem-bloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#master-shadow)">
+    <ellipse cx="512" cy="840" rx="260" ry="80" fill="url(#master-ground-glow)" opacity="0.6" />
+    <ellipse cx="512" cy="900" rx="220" ry="45" fill="url(#master-ground-shadow)" opacity="0.45" />
+    <path d="M512 72 L 872 240 L 872 640 L 512 952 L 152 640 L 152 240 Z" fill="url(#master-metal)" stroke="#c99bff" stroke-width="18" />
+    <path d="M512 72 L 872 240 L 872 640 L 512 952 L 152 640 L 152 240 Z" fill="none" stroke="url(#master-rim)" stroke-width="8" opacity="0.8" />
+    <path d="M512 152 L 804 296 L 804 592 L 512 872 L 220 592 L 220 296 Z" fill="url(#master-inner-metal)" stroke="#c99bff" stroke-opacity="0.35" stroke-width="8" />
+    <path d="M512 212 L 744 332 L 744 556 L 512 788 L 280 556 L 280 332 Z" fill="rgba(0,0,0,0.35)" stroke="#c99bff" stroke-opacity="0.15" stroke-width="6" />
+    <path d="M512 72 L 872 240 L 804 274 L 512 144 L 220 274 L 152 240 Z" fill="url(#master-highlight)" opacity="0.4" />
+    <path d="M152 640 L 512 952 L 872 640 L 804 608 L 512 848 L 220 608 Z" fill="url(#master-base-shadow)" opacity="0.55" />
+    <circle cx="512" cy="460" r="230" fill="url(#master-bg)" />
+    <circle cx="512" cy="460" r="270" stroke="rgba(215, 140, 255, 0.6)" stroke-width="22" opacity="0.4" />
+  </g>
+
+  <g filter="url(#master-gem-bloom)">
+    <ellipse cx="512" cy="690" rx="170" ry="58" fill="url(#master-gem-shadow)" transform="rotate(-5 512 690)" opacity="0.45" />
+    <g opacity="0.4">
+      <path d="M512 300 L644 464 L512 668 L380 464 Z" fill="#c99bff" transform="translate(518 520) scale(1.04) translate(-512 -512)" opacity="0.15" />
+      <path d="M512 300 L644 464 L512 668 L380 464 Z" fill="rgba(0,0,0,0.75)" transform="translate(515 517) scale(1.02) translate(-512 -512)" opacity="0.35" />
+      <path d="M512 300 L644 464 L512 668 L380 464 Z" fill="#c99bff" transform="translate(510 508) scale(0.98) translate(-512 -512)" opacity="0.25" />
+    </g>
+    <path d="M512 300 L644 464 L512 668 L380 464 Z" fill="url(#master-gem)" stroke="#c99bff" stroke-opacity="0.5" stroke-width="6" />
+    <path d="M512 300 L644 464 L512 668 L380 464 Z" fill="none" stroke="url(#master-gem-edge)" stroke-width="4" opacity="0.65" />
+    <path d="M512 360 L584 460 L512 560 L440 460 Z" fill="url(#master-gem-core)" opacity="0.92" />
+    <path d="M512 300 L644 464 L512 668 L380 464 Z" fill="url(#master-gem-spec)" opacity="0.4" />
+    
+    
+    
+    
+    <path d="M512 320 L592 440 L512 560" stroke="#ffcbff" stroke-width="6" stroke-linecap="round" opacity="0.45" />
+    <path d="M512 560 L432 440 L512 320" stroke="#ffcbff" stroke-width="6" stroke-linecap="round" opacity="0.35" />
+  
+    <path d="M460 420 L564 420" stroke="#ffcbff" stroke-width="4" stroke-linecap="round" opacity="0.35" />
+    <path d="M480 500 L544 500" stroke="#ffcbff" stroke-width="4" stroke-linecap="round" opacity="0.35" />
+  
+    <polygon points="512,360 536,420 512,480 488,420" fill="#ffcbff" opacity="0.25" />
+    <path d="M512 360 L600 460 L512 560" stroke="#ffcbff" stroke-width="3" stroke-linecap="round" opacity="0.3" />
+    <path d="M512 360 L424 460 L512 560" stroke="#ffcbff" stroke-width="3" stroke-linecap="round" opacity="0.3" />
+  
+    <circle cx="512" cy="460" r="110" stroke="#ffcbff" stroke-width="2" opacity="0.35" />
+    <path d="M512 300 L612 460 L512 640 L412 460 Z" fill="#ffcbff" opacity="0.08" />
+  
+    
+      <circle cx="360" cy="360" r="6" fill="#ffd6ff" opacity="0.65">
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4s" repeatCount="indefinite" begin="0s" />
+      </circle>
+    
+
+      <circle cx="670" cy="330" r="5" fill="#ffd6ff" opacity="0.65">
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4s" repeatCount="indefinite" begin="1s" />
+      </circle>
+    
+
+      <circle cx="620" cy="540" r="4" fill="#ffd6ff" opacity="0.65">
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4s" repeatCount="indefinite" begin="2s" />
+      </circle>
+    
+
+      <circle cx="420" cy="520" r="3" fill="#ffd6ff" opacity="0.65">
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4s" repeatCount="indefinite" begin="1s" />
+      </circle>
+    
+
+      <circle cx="512" cy="260" r="4" fill="#ffd6ff" opacity="0.65">
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4s" repeatCount="indefinite" begin="1s" />
+      </circle>
+    
+
+      <circle cx="842" cy="420" r="5" fill="#ffd6ff" opacity="0.65">
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4s" repeatCount="indefinite" begin="2s" />
+      </circle>
+    
+
+      <circle cx="182" cy="480" r="4" fill="#ffd6ff" opacity="0.65">
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="4s" repeatCount="indefinite" begin="2s" />
+      </circle>
+    
+  </g>
+
+  <g opacity="0.45">
+    <path d="M512 120 L552 160 L512 200 L472 160 Z" fill="#c99bff" />
+    <path d="M872 420 L904 460 L872 500" stroke="#c99bff" stroke-width="6" stroke-linecap="round" />
+    <path d="M152 420 L120 460 L152 500" stroke="#c99bff" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+
+</svg>

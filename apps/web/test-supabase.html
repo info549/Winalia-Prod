@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase Auth Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .info { color: #3b82f6; }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #2563eb; }
+        .result {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        input {
+            width: 300px;
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Supabase Auth Test Suite</h1>
+    
+    <div class="test-section">
+        <h2>🔧 Configuration</h2>
+        <div>
+            <label>Supabase URL:</label><br>
+            <input type="text" id="supabaseUrl" placeholder="https://your-project.supabase.co" value="">
+        </div>
+        <div>
+            <label>Supabase Anon Key:</label><br>
+            <input type="text" id="supabaseKey" placeholder="your-anon-key" value="">
+        </div>
+        <button onclick="initializeSupabase()">Initialize Supabase</button>
+        <div id="initResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📝 Test Signup</h2>
+        <div>
+            <label>Email:</label><br>
+            <input type="email" id="signupEmail" placeholder="test@example.com">
+        </div>
+        <div>
+            <label>Password:</label><br>
+            <input type="password" id="signupPassword" placeholder="password123">
+        </div>
+        <div>
+            <label>Username:</label><br>
+            <input type="text" id="signupUsername" placeholder="testuser">
+        </div>
+        <button onclick="testSignup()">Test Signup</button>
+        <div id="signupResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔐 Test Login</h2>
+        <div>
+            <label>Email:</label><br>
+            <input type="email" id="loginEmail" placeholder="test@example.com">
+        </div>
+        <div>
+            <label>Password:</label><br>
+            <input type="password" id="loginPassword" placeholder="password123">
+        </div>
+        <button onclick="testLogin()">Test Login</button>
+        <div id="loginResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎫 Test Session</h2>
+        <button onclick="testSession()">Check Session</button>
+        <div id="sessionResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>👤 Test Profile</h2>
+        <button onclick="testProfile()">Check Profile</button>
+        <div id="profileResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔗 Test OAuth</h2>
+        <button onclick="testGoogleOAuth()">Test Google OAuth</button>
+        <button onclick="testDiscordOAuth()">Test Discord OAuth</button>
+        <div id="oauthResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🚪 Test Logout</h2>
+        <button onclick="testLogout()">Test Logout</button>
+        <div id="logoutResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🚀 Run All Tests</h2>
+        <button onclick="runAllTests()">Run Complete Test Suite</button>
+        <div id="allTestsResult" class="result"></div>
+    </div>
+
+    <script>
+        let supabase = null;
+
+        // Load environment variables from .env if available
+        window.addEventListener('load', () => {
+            // Try to load from localStorage or use defaults
+            document.getElementById('supabaseUrl').value = 
+                localStorage.getItem('supabaseUrl') || 
+                'https://your-project.supabase.co';
+            document.getElementById('supabaseKey').value = 
+                localStorage.getItem('supabaseKey') || 
+                'your-anon-key';
+        });
+
+        function initializeSupabase() {
+            const url = document.getElementById('supabaseUrl').value;
+            const key = document.getElementById('supabaseKey').value;
+            
+            if (!url || !key || url.includes('your-project') || key.includes('your-anon')) {
+                document.getElementById('initResult').innerHTML = 
+                    '<span class="error">❌ Please enter your actual Supabase URL and Anon Key</span>';
+                return;
+            }
+
+            try {
+                supabase = window.supabase.createClient(url, key);
+                
+                // Save to localStorage
+                localStorage.setItem('supabaseUrl', url);
+                localStorage.setItem('supabaseKey', key);
+                
+                document.getElementById('initResult').innerHTML = 
+                    '<span class="success">✅ Supabase client initialized successfully</span>';
+            } catch (error) {
+                document.getElementById('initResult').innerHTML = 
+                    `<span class="error">❌ Failed to initialize: ${error.message}</span>`;
+            }
+        }
+
+        async function testSignup() {
+            if (!supabase) {
+                document.getElementById('signupResult').innerHTML = 
+                    '<span class="error">❌ Please initialize Supabase first</span>';
+                return;
+            }
+
+            const email = document.getElementById('signupEmail').value || `test+${Date.now()}@example.com`;
+            const password = document.getElementById('signupPassword').value || 'TestPassword123!';
+            const username = document.getElementById('signupUsername').value || `testuser_${Date.now()}`;
+
+            try {
+                const { data, error } = await supabase.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: {
+                            username,
+                            date_of_birth: '1990-01-01'
+                        }
+                    }
+                });
+
+                if (error) {
+                    document.getElementById('signupResult').innerHTML = 
+                        `<span class="error">❌ Signup failed: ${error.message}</span>`;
+                } else {
+                    document.getElementById('signupResult').innerHTML = 
+                        `<span class="success">✅ Signup successful!</span>\n` +
+                        `📧 Email: ${data.user?.email}\n` +
+                        `👤 Username: ${username}\n` +
+                        `📋 Check email for verification link`;
+                }
+            } catch (error) {
+                document.getElementById('signupResult').innerHTML = 
+                    `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testLogin() {
+            if (!supabase) {
+                document.getElementById('loginResult').innerHTML = 
+                    '<span class="error">❌ Please initialize Supabase first</span>';
+                return;
+            }
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                document.getElementById('loginResult').innerHTML = 
+                    '<span class="error">❌ Please enter email and password</span>';
+                return;
+            }
+
+            try {
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+                if (error) {
+                    document.getElementById('loginResult').innerHTML = 
+                        `<span class="error">❌ Login failed: ${error.message}</span>`;
+                } else {
+                    document.getElementById('loginResult').innerHTML = 
+                        `<span class="success">✅ Login successful!</span>\n` +
+                        `👤 Email: ${data.user?.email}\n` +
+                        `🎫 Session: ${data.session ? 'Created' : 'Not created'}`;
+                }
+            } catch (error) {
+                document.getElementById('loginResult').innerHTML = 
+                    `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testSession() {
+            if (!supabase) {
+                document.getElementById('sessionResult').innerHTML = 
+                    '<span class="error">❌ Please initialize Supabase first</span>';
+                return;
+            }
+
+            try {
+                const { data: { session }, error } = await supabase.auth.getSession();
+
+                if (error) {
+                    document.getElementById('sessionResult').innerHTML = 
+                        `<span class="error">❌ Session check failed: ${error.message}</span>`;
+                } else if (session) {
+                    document.getElementById('sessionResult').innerHTML = 
+                        `<span class="success">✅ Session active!</span>\n` +
+                        `👤 User: ${session.user?.email}\n` +
+                        `⏰ Expires: ${new Date(session.expires_at * 1000).toLocaleString()}\n` +
+                        `🎫 Access Token: ${session.access_token ? 'Present' : 'Missing'}`;
+                } else {
+                    document.getElementById('sessionResult').innerHTML = 
+                        '<span class="info">ℹ️ No active session</span>';
+                }
+            } catch (error) {
+                document.getElementById('sessionResult').innerHTML = 
+                    `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testProfile() {
+            if (!supabase) {
+                document.getElementById('profileResult').innerHTML = 
+                    '<span class="error">❌ Please initialize Supabase first</span>';
+                return;
+            }
+
+            try {
+                const { data: { user } } = await supabase.auth.getUser();
+                
+                if (!user) {
+                    document.getElementById('profileResult').innerHTML = 
+                        '<span class="error">❌ No authenticated user</span>';
+                    return;
+                }
+
+                const { data: profile, error } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', user.id)
+                    .single();
+
+                if (error) {
+                    document.getElementById('profileResult').innerHTML = 
+                        `<span class="error">❌ Profile fetch failed: ${error.message}</span>\n` +
+                        `ℹ️ This might mean the profiles table doesn't exist or RLS policies need setup`;
+                } else {
+                    document.getElementById('profileResult').innerHTML = 
+                        `<span class="success">✅ Profile found!</span>\n` +
+                        `👤 Username: ${profile.username || 'Not set'}\n` +
+                        `📧 Email: ${profile.email || 'Not set'}\n` +
+                        `📋 Onboarding: ${profile.onboarding_completed ? 'Completed' : 'Not completed'}\n` +
+                        `🔗 Referral Code: ${profile.referral_code || 'Not set'}`;
+                }
+            } catch (error) {
+                document.getElementById('profileResult').innerHTML = 
+                    `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testGoogleOAuth() {
+            if (!supabase) {
+                document.getElementById('oauthResult').innerHTML = 
+                    '<span class="error">❌ Please initialize Supabase first</span>';
+                return;
+            }
+
+            try {
+                const { data, error } = await supabase.auth.signInWithOAuth({
+                    provider: 'google',
+                    options: {
+                        redirectTo: `${window.location.origin}/auth/callback`,
+                        scopes: 'profile email'
+                    }
+                });
+
+                if (error) {
+                    document.getElementById('oauthResult').innerHTML = 
+                        `<span class="error">❌ Google OAuth failed: ${error.message}</span>\n` +
+                        `ℹ️ Make sure Google provider is enabled in Supabase dashboard`;
+                } else {
+                    document.getElementById('oauthResult').innerHTML = 
+                        `<span class="success">✅ Google OAuth initiated!</span>\n` +
+                        `🔗 You will be redirected to Google\n` +
+                        `🔄 After auth, you'll come back to: ${window.location.origin}/auth/callback`;
+                    
+                    // Redirect after a short delay
+                    setTimeout(() => {
+                        window.location.href = data.url;
+                    }, 2000);
+                }
+            } catch (error) {
+                document.getElementById('oauthResult').innerHTML = 
+                    `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testDiscordOAuth() {
+            if (!supabase) {
+                document.getElementById('oauthResult').innerHTML = 
+                    '<span class="error">❌ Please initialize Supabase first</span>';
+                return;
+            }
+
+            try {
+                const { data, error } = await supabase.auth.signInWithOAuth({
+                    provider: 'discord',
+                    options: {
+                        redirectTo: `${window.location.origin}/auth/callback`,
+                        scopes: 'identify email'
+                    }
+                });
+
+                if (error) {
+                    document.getElementById('oauthResult').innerHTML = 
+                        `<span class="error">❌ Discord OAuth failed: ${error.message}</span>\n` +
+                        `ℹ️ Make sure Discord provider is enabled in Supabase dashboard`;
+                } else {
+                    document.getElementById('oauthResult').innerHTML = 
+                        `<span class="success">✅ Discord OAuth initiated!</span>\n` +
+                        `🔗 You will be redirected to Discord\n` +
+                        `🔄 After auth, you'll come back to: ${window.location.origin}/auth/callback`;
+                    
+                    // Redirect after a short delay
+                    setTimeout(() => {
+                        window.location.href = data.url;
+                    }, 2000);
+                }
+            } catch (error) {
+                document.getElementById('oauthResult').innerHTML = 
+                    `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testLogout() {
+            if (!supabase) {
+                document.getElementById('logoutResult').innerHTML = 
+                    '<span class="error">❌ Please initialize Supabase first</span>';
+                return;
+            }
+
+            try {
+                const { error } = await supabase.auth.signOut();
+
+                if (error) {
+                    document.getElementById('logoutResult').innerHTML = 
+                        `<span class="error">❌ Logout failed: ${error.message}</span>`;
+                } else {
+                    document.getElementById('logoutResult').innerHTML = 
+                        '<span class="success">✅ Logout successful!</span>\n' +
+                        '🎫 Session cleared';
+                }
+            } catch (error) {
+                document.getElementById('logoutResult').innerHTML = 
+                    `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function runAllTests() {
+            const results = [];
+            
+            // Initialize
+            if (!supabase) {
+                initializeSupabase();
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+
+            if (!supabase) {
+                document.getElementById('allTestsResult').innerHTML = 
+                    '<span class="error">❌ Cannot run tests - Supabase not initialized</span>';
+                return;
+            }
+
+            results.push('🚀 Starting Supabase Test Suite...\n');
+
+            // Test session
+            try {
+                const { data: { session } } = await supabase.auth.getSession();
+                results.push(session ? '✅ Session: Active' : 'ℹ️ Session: None');
+            } catch (error) {
+                results.push(`❌ Session check failed: ${error.message}`);
+            }
+
+            // Test user
+            try {
+                const { data: { user } } = await supabase.auth.getUser();
+                results.push(user ? `✅ User: ${user.email}` : 'ℹ️ User: Not authenticated');
+            } catch (error) {
+                results.push(`❌ User check failed: ${error.message}`);
+            }
+
+            // Test profile table access
+            try {
+                const { data, error } = await supabase.from('profiles').select('count').single();
+                if (error) {
+                    results.push(`❌ Profile table: ${error.message}`);
+                } else {
+                    results.push(`✅ Profile table: Accessible (${data.count} profiles)`);
+                }
+            } catch (error) {
+                results.push(`❌ Profile table error: ${error.message}`);
+            }
+
+            results.push('\n📝 Manual tests to run:');
+            results.push('1. Test signup with a new email');
+            results.push('2. Verify email (check inbox)');
+            results.push('3. Test login with verified account');
+            results.push('4. Test OAuth (Google/Discord)');
+            results.push('5. Test profile creation after OAuth');
+
+            document.getElementById('allTestsResult').innerHTML = results.join('\n');
+        }
+    </script>
+</body>
+</html>

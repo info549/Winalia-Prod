@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Supabase Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .section { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .info { color: #3b82f6; }
+        button { background: #3b82f6; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin: 5px; }
+        button:hover { background: #2563eb; }
+        .result { background: #f8f9fa; padding: 10px; border-radius: 4px; margin: 10px 0; font-family: monospace; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>🐛 Debug Supabase Test</h1>
+    
+    <div class="section">
+        <h2>🔍 Debug Info</h2>
+        <div id="debugInfo">Loading debug info...</div>
+    </div>
+
+    <div class="section">
+        <h2>🔧 Initialize Supabase</h2>
+        <button onclick="initSupabase()">Initialize Supabase</button>
+        <button onclick="debugSupabase()">Debug Supabase</button>
+        <div id="initResult" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>📝 Manual Test</h2>
+        <button onclick="manualTest()">Run Manual Test</button>
+        <div id="manualResult" class="result"></div>
+    </div>
+
+    <script>
+        let supabase = null;
+
+        // Debug info on load
+        window.addEventListener('load', () => {
+            const debugInfo = document.getElementById('debugInfo');
+            let info = [];
+            
+            info.push('Window loaded successfully');
+            info.push('window.supabase available: ' + (typeof window.supabase !== 'undefined'));
+            
+            if (typeof window.supabase !== 'undefined') {
+                info.push('Supabase version: ' + (window.supabase.version || 'unknown'));
+                info.push('createClient available: ' + (typeof window.supabase.createClient === 'function'));
+            }
+            
+            info.push('Document ready: ' + (document.readyState === 'complete'));
+            info.push('Console available: ' + (typeof console !== 'undefined'));
+            
+            debugInfo.innerHTML = '<pre>' + info.join('\n') + '</pre>';
+        });
+
+        function log(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.innerHTML += message + '\n';
+            console.log(message);
+        }
+
+        function clear(elementId) {
+            document.getElementById(elementId).innerHTML = '';
+        }
+
+        function initSupabase() {
+            clear('initResult');
+            log('initResult', '🔧 Starting Supabase initialization...');
+            
+            try {
+                // Check if Supabase is available
+                if (typeof window.supabase === 'undefined') {
+                    log('initResult', '❌ window.supabase is undefined');
+                    log('initResult', '💡 Waiting for Supabase to load...');
+                    
+                    // Wait a bit and try again
+                    setTimeout(() => {
+                        if (typeof window.supabase !== 'undefined') {
+                            log('initResult', '✅ Supabase loaded after delay');
+                            createSupabaseClient();
+                        } else {
+                            log('initResult', '❌ Supabase still not loaded');
+                        }
+                    }, 2000);
+                    return;
+                }
+                
+                createSupabaseClient();
+                
+            } catch (error) {
+                log('initResult', '❌ Initialization error: ' + error.message);
+                log('initResult', '❌ Stack: ' + error.stack);
+            }
+        }
+
+        function createSupabaseClient() {
+            log('initResult', '🔧 Creating Supabase client...');
+            
+            try {
+                const SUPABASE_URL = 'https://dfdvsekpxzwlmiiwypzc.supabase.co';
+                const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmZHZzZWtweHp3bG1paXd5cHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3MjkzMDEsImV4cCI6MjA5MDMwNTMwMX0.bct5Nx_cK26BB4Xt4c3iK4Xk1Ob26CQADbxvQD1l2BY';
+                
+                log('initResult', '🔗 URL: ' + SUPABASE_URL);
+                log('initResult', '🔑 Key: ' + SUPABASE_ANON_KEY.substring(0, 20) + '...');
+                
+                supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                
+                if (supabase) {
+                    log('initResult', '✅ Supabase client created successfully!');
+                    log('initResult', '📊 Client type: ' + typeof supabase);
+                    log('initResult', '🔍 Auth available: ' + (typeof supabase.auth === 'object'));
+                    log('initResult', '🔍 From available: ' + (typeof supabase.from === 'function'));
+                } else {
+                    log('initResult', '❌ Supabase client is null');
+                }
+                
+            } catch (error) {
+                log('initResult', '❌ Client creation error: ' + error.message);
+                log('initResult', '❌ Stack: ' + error.stack);
+            }
+        }
+
+        function debugSupabase() {
+            clear('initResult');
+            log('initResult', '🔍 Debugging Supabase...');
+            
+            log('initResult', 'window.supabase: ' + typeof window.supabase);
+            
+            if (typeof window.supabase !== 'undefined') {
+                log('initResult', 'supabase object: ' + JSON.stringify(Object.keys(window.supabase), null, 2));
+                log('initResult', 'createClient: ' + typeof window.supabase.createClient);
+            }
+            
+            log('initResult', 'supabase variable: ' + typeof supabase);
+            
+            if (supabase) {
+                log('initResult', 'supabase methods: ' + Object.keys(supabase).join(', '));
+            }
+        }
+
+        function manualTest() {
+            clear('manualResult');
+            log('manualResult', '🧪 Running manual test...');
+            
+            // Test 1: Basic object creation
+            try {
+                const testObj = { test: 'value' };
+                log('manualResult', '✅ Basic object creation works');
+            } catch (error) {
+                log('manualResult', '❌ Basic object creation failed: ' + error.message);
+            }
+            
+            // Test 2: Function call
+            try {
+                function testFunction() { return 'success'; }
+                const result = testFunction();
+                log('manualResult', '✅ Function call works: ' + result);
+            } catch (error) {
+                log('manualResult', '❌ Function call failed: ' + error.message);
+            }
+            
+            // Test 3: Console logging
+            try {
+                console.log('Test console log');
+                log('manualResult', '✅ Console logging works');
+            } catch (error) {
+                log('manualResult', '❌ Console logging failed: ' + error.message);
+            }
+            
+            // Test 4: DOM manipulation
+            try {
+                const testDiv = document.createElement('div');
+                testDiv.textContent = 'Test';
+                log('manualResult', '✅ DOM manipulation works');
+            } catch (error) {
+                log('manualResult', '❌ DOM manipulation failed: ' + error.message);
+            }
+            
+            log('manualResult', '🎯 Manual test completed');
+        }
+
+        // Add click listeners manually
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded');
+            
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach((button, index) => {
+                console.log('Button ' + index + ': ' + button.textContent);
+                button.addEventListener('click', function(e) {
+                    console.log('Button clicked: ' + button.textContent);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

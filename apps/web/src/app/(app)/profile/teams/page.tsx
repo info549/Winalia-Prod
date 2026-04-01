@@ -1,0 +1,8 @@
+'use client';
+
+import { redirect } from 'next/navigation';
+
+export default function TeamsPage() {
+  redirect('/teams');
+  return null;
+}

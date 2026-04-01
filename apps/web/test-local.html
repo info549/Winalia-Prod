@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Supabase Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .section { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .success { color: #10b981; }
+        .error { color: #ef4444; }
+        .info { color: #3b82f6; }
+        button { background: #3b82f6; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin: 5px; }
+        button:hover { background: #2563eb; }
+        .result { background: #f8f9fa; padding: 10px; border-radius: 4px; margin: 10px 0; font-family: monospace; white-space: pre-wrap; }
+        input { width: 300px; padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Local Supabase Test</h1>
+    
+    <div class="section">
+        <h2>🔧 Initialize Supabase</h2>
+        <button onclick="initSupabase()">Initialize Supabase</button>
+        <div id="initResult" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>📝 Test Functions</h2>
+        <button onclick="testConnection()">Test Connection</button>
+        <button onclick="testSignup()">Test Signup</button>
+        <button onclick="testLogin()">Test Login</button>
+        <button onclick="testSession()">Test Session</button>
+        <button onclick="testProfile()">Test Profile</button>
+        <button onclick="testLogout()">Test Logout</button>
+        <div id="testResult" class="result"></div>
+    </div>
+
+    <div class="section">
+        <h2>🌐 Browser Console Test</h2>
+        <p>Open browser console (F12) and run:</p>
+        <pre>
+fetch('https://dfdvsekpxzwlmiiwypzc.supabase.co/rest/v1/profiles?select=count', {
+  headers: {
+    'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+    'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+  }
+})
+.then(r => r.json())
+.then(d => console.log('Success:', d))
+.catch(e => console.log('Error:', e))
+        </pre>
+    </div>
+
+    <script>
+        let supabase = null;
+
+        function log(message) {
+            const result = document.getElementById('testResult');
+            result.innerHTML += message + '\n';
+            console.log(message);
+        }
+
+        function clearResults() {
+            document.getElementById('testResult').innerHTML = '';
+        }
+
+        // Manual Supabase implementation using fetch
+        class SimpleSupabase {
+            constructor(url, key) {
+                this.url = url;
+                this.key = key;
+                this.headers = {
+                    'apikey': key,
+                    'Authorization': `Bearer ${key}`,
+                    'Content-Type': 'application/json'
+                };
+            }
+
+            async auth() {
+                return {
+                    signUp: async (data) => {
+                        const response = await fetch(`${this.url}/auth/v1/signup`, {
+                            method: 'POST',
+                            headers: this.headers,
+                            body: JSON.stringify(data)
+                        });
+                        const result = await response.json();
+                        if (!response.ok) {
+                            return { data: null, error: { message: result.msg || 'Signup failed' } };
+                        }
+                        return { data: result, error: null };
+                    },
+
+                    signInWithPassword: async (data) => {
+                        const response = await fetch(`${this.url}/auth/v1/token?grant_type=password`, {
+                            method: 'POST',
+                            headers: this.headers,
+                            body: JSON.stringify(data)
+                        });
+                        const result = await response.json();
+                        if (!response.ok) {
+                            return { data: null, error: { message: result.error_description || 'Login failed' } };
+                        }
+                        return { data: result, error: null };
+                    },
+
+                    getSession: async () => {
+                        // For simplicity, return no session
+                        return { data: { session: null }, error: null };
+                    },
+
+                    getUser: async () => {
+                        // For simplicity, return no user
+                        return { data: { user: null }, error: null };
+                    },
+
+                    signOut: async () => {
+                        return { error: null };
+                    }
+                };
+            }
+
+            from(table) {
+                return {
+                    select: (columns = '*') => ({
+                        eq: (column, value) => ({
+                            single: async () => {
+                                const response = await fetch(`${this.url}/rest/v1/${table}?${column}=eq.${value}&select=${columns}`, {
+                                    headers: this.headers
+                                });
+                                const result = await response.json();
+                                if (!response.ok) {
+                                    return { data: null, error: { message: 'Query failed' } };
+                                }
+                                return { data: result[0] || null, error: null };
+                            },
+                            limit: (limit) => ({
+                                then: async (resolve) => {
+                                    const response = await fetch(`${this.url}/rest/v1/${table}?${column}=eq.${value}&select=${columns}&limit=${limit}`, {
+                                        headers: this.headers
+                                    });
+                                    const result = await response.json();
+                                    if (!response.ok) {
+                                        resolve({ data: null, error: { message: 'Query failed' } });
+                                    }
+                                    resolve({ data: result, error: null });
+                                }
+                            })
+                        })
+                    })
+                };
+            }
+        }
+
+        async function initSupabase() {
+            clearResults();
+            log('🔧 Initializing Supabase (manual implementation)...');
+            
+            try {
+                const SUPABASE_URL = 'https://dfdvsekpxzwlmiiwypzc.supabase.co';
+                const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmZHZzZWtweHp3bG1paXd5cHpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3MjkzMDEsImV4cCI6MjA5MDMwNTMwMX0.bct5Nx_cK26BB4Xt4c3iK4Xk1Ob26CQADbxvQD1l2BY';
+                
+                supabase = new SimpleSupabase(SUPABASE_URL, SUPABASE_ANON_KEY);
+                
+                log('✅ Supabase client created successfully!');
+                log('🔗 URL: ' + SUPABASE_URL);
+                log('🔑 Key: ' + SUPABASE_ANON_KEY.substring(0, 20) + '...');
+                
+                document.getElementById('initResult').innerHTML = '<span class="success">✅ Supabase Ready!</span>';
+            } catch (error) {
+                log('❌ Failed to initialize: ' + error.message);
+                document.getElementById('initResult').innerHTML = '<span class="error">❌ Failed</span>';
+            }
+        }
+
+        async function testConnection() {
+            if (!supabase) {
+                log('❌ Please initialize Supabase first');
+                return;
+            }
+            
+            log('🧪 Testing connection...');
+            try {
+                const response = await fetch(`${supabase.url}/rest/v1/profiles?select=count&limit=1`, {
+                    headers: supabase.headers
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    log('✅ Connection successful');
+                    log('📊 Response: ' + JSON.stringify(data));
+                } else {
+                    log('❌ Connection failed: ' + response.status);
+                }
+            } catch (error) {
+                log('❌ Connection error: ' + error.message);
+            }
+        }
+
+        async function testSignup() {
+            if (!supabase) {
+                log('❌ Please initialize Supabase first');
+                return;
+            }
+            
+            log('🧪 Testing signup...');
+            try {
+                const testEmail = 'test+' + Date.now() + '@example.com';
+                const testPassword = 'TestPassword123!';
+                
+                const { data, error } = await supabase.auth().signUp({
+                    email: testEmail,
+                    password: testPassword,
+                    options: {
+                        data: {
+                            username: 'testuser_' + Date.now(),
+                            date_of_birth: '1990-01-01'
+                        }
+                    }
+                });
+                
+                if (error) {
+                    log('❌ Signup failed: ' + error.message);
+                } else {
+                    log('✅ Signup successful!');
+                    log('📧 Email: ' + data.email);
+                    log('👤 Username: ' + data.user?.user_metadata?.username);
+                    log('📋 Check email for verification link');
+                }
+            } catch (error) {
+                log('❌ Signup error: ' + error.message);
+            }
+        }
+
+        async function testLogin() {
+            if (!supabase) {
+                log('❌ Please initialize Supabase first');
+                return;
+            }
+            
+            log('🧪 Testing login...');
+            try {
+                const { data, error } = await supabase.auth().signInWithPassword({
+                    email: 'test@example.com', // Change this to your test email
+                    password: 'password123'    // Change this to your test password
+                });
+                
+                if (error) {
+                    log('❌ Login failed: ' + error.message);
+                    log('💡 Make sure to verify email first or use correct credentials');
+                } else {
+                    log('✅ Login successful!');
+                    log('👤 User: ' + data.user?.email);
+                    log('🎫 Session created: ' + (data.access_token ? 'Yes' : 'No'));
+                }
+            } catch (error) {
+                log('❌ Login error: ' + error.message);
+            }
+        }
+
+        async function testSession() {
+            if (!supabase) {
+                log('❌ Please initialize Supabase first');
+                return;
+            }
+            
+            log('🧪 Testing session...');
+            try {
+                const { data: { session }, error } = await supabase.auth().getSession();
+                
+                if (error) {
+                    log('❌ Session check failed: ' + error.message);
+                } else if (session) {
+                    log('✅ Session active!');
+                    log('👤 User: ' + session.user?.email);
+                } else {
+                    log('ℹ️ No active session');
+                }
+            } catch (error) {
+                log('❌ Session error: ' + error.message);
+            }
+        }
+
+        async function testProfile() {
+            if (!supabase) {
+                log('❌ Please initialize Supabase first');
+                return;
+            }
+            
+            log('🧪 Testing profile access...');
+            try {
+                // For testing, we'll try to get any profile
+                const { data: profile, error } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', '00000000-0000-0000-0000-000000000000') // Dummy ID
+                    .single();
+                
+                if (error) {
+                    log('❌ Profile fetch failed: ' + error.message);
+                    log('💡 This is expected - we used a dummy ID');
+                } else {
+                    log('✅ Profile found!');
+                    log('👤 Username: ' + (profile.username || 'Not set'));
+                }
+            } catch (error) {
+                log('❌ Profile error: ' + error.message);
+            }
+        }
+
+        async function testLogout() {
+            if (!supabase) {
+                log('❌ Please initialize Supabase first');
+                return;
+            }
+            
+            log('🧪 Testing logout...');
+            try {
+                const { error } = await supabase.auth().signOut();
+                
+                if (error) {
+                    log('❌ Logout failed: ' + error.message);
+                } else {
+                    log('✅ Logout successful!');
+                }
+            } catch (error) {
+                log('❌ Logout error: ' + error.message);
+            }
+        }
+
+        // Auto-initialize on load
+        window.addEventListener('load', () => {
+            setTimeout(initSupabase, 500);
+        });
+    </script>
+</body>
+</html>

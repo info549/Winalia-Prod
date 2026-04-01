@@ -1,0 +1,30 @@
+{
+  "name": "winalia",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace web",
+    "dev:web": "npm run dev --workspace web",
+    "dev:admin": "npm run dev --workspace admin",
+    "build": "npm run build --workspace web",
+    "build:web": "npm run build --workspace web",
+    "build:admin": "npm run build --workspace admin",
+    "lint": "npm run lint --workspace web",
+    "lint:web": "npm run lint --workspace web",
+    "test:e2e": "npm run test:e2e --workspace web",
+    "typecheck": "npm run typecheck --workspace web"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@supabase/auth-helpers-nextjs": "^0.15.0",
+    "@supabase/supabase-js": "^2.100.0",
+    "dotenv": "^17.3.1"
+  }
+}
